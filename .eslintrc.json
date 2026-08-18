@@ -160,6 +160,10 @@
         "types/**/*.ts",
         "test/**/*.ts"
       ],
+      "globals": {
+        // a TypeScript lib type with no runtime binding, so `no-undef` cannot see it
+        "Generator": "readonly"
+      },
       "parser": "@typescript-eslint/parser",
       "plugins": [
         "@typescript-eslint"

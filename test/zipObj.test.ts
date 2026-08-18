@@ -30,3 +30,6 @@ expectType<{string: string, number: number}>(pipe(
   (a: [string, number]) => a,
   zipObj(['string', 'number'])
 )(['a', 42]));
+
+// where a key repeats, the first occurrence wins
+expectType<{a: 1}>(zipObj(['a', 'a'], [1, 2]));

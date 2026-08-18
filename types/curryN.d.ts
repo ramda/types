@@ -1,12 +1,11 @@
-import * as _ from 'ts-toolbelt';
-import { Take } from './util/tools';
+import { Curry, TakeFirst } from './util/_internal';
 
 export function curryN<N extends number>(
   length: N,
 ): <F extends (...args: any) => any>(
   fn: F,
-) => _.F.Curry<(...a: _.T.Take<Parameters<F>, N>) => ReturnType<F>>;
+) => Curry<(...a: TakeFirst<Parameters<F>, N>) => ReturnType<F>>;
 export function curryN<N extends number, F extends (...args: any) => any>(
   length: N,
   fn: F,
-): _.F.Curry<(...a: _.T.Take<Parameters<F>, N>) => ReturnType<F>>;
+): Curry<(...a: TakeFirst<Parameters<F>, N>) => ReturnType<F>>;

@@ -1,3 +1,3 @@
-import * as _ from 'ts-toolbelt';
+import { Flatten } from './util/_internal';
 
-export function flatten<T extends readonly any[]>(list: T): _.T.Flatten<T>;
+export function flatten<T extends readonly any[]>(list: T): Flatten<T>;

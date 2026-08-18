@@ -1,8 +1,8 @@
-import * as _ from 'ts-toolbelt';
+import { Curry } from './util/_internal';
 
 export function symmetricDifferenceWith<T>(
   pred: (a: T, b: T) => boolean,
-): _.F.Curry<(a: readonly T[], b: readonly T[]) => T[]>;
+): Curry<(a: readonly T[], b: readonly T[]) => T[]>;
 
 export function symmetricDifferenceWith<T>(
   pred: (a: T, b: T) => boolean,

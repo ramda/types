@@ -1,4 +1,3 @@
-import * as _ from 'ts-toolbelt';
-import { Take } from './util/tools';
+import { TakeFirst } from './util/_internal';
 
-export function binary<T extends (...arg: any) => any>(fn: T): (...arg: _.T.Take<Parameters<T>, 2>) => ReturnType<T>;
+export function binary<T extends (...arg: any) => any>(fn: T): (...arg: TakeFirst<Parameters<T>, 2>) => ReturnType<T>;

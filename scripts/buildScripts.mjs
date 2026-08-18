@@ -143,6 +143,10 @@ const genExport = (x) => {
 
 const genExports = (types) => types.map(genExport).join('\n\n');
 
+// A util file whose name starts with `_` is internal: index.d.ts imports from it and it ships
+// alongside the other declarations, but it is not re-exported as part of the public API.
+const isInternal = (utilPath) => basename(utilPath).startsWith('_');
+
 export const write = (utilDir, outDir, types) => {
   const utilPaths = readdirSync(utilDir).map(p => join(utilDir, p));
 
@@ -151,12 +155,11 @@ export const write = (utilDir, outDir, types) => {
   const exportsCode = genExports(types);
 
   const otherExports = [
-    ...utilPaths.map(p => `export * from './${basename(p, '.d.ts')}';`),
+    ...utilPaths.filter(p => !isInternal(p)).map(p => `export * from './${basename(p, '.d.ts')}';`),
     'export as namespace R;'
   ].join('\n');
 
   const code = [
-    'import * as _ from \'ts-toolbelt\';',
     ...importsCode,
     '',
     exportsCode,

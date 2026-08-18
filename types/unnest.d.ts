@@ -1,3 +1,3 @@
-import * as _ from 'ts-toolbelt';
+import { UnNest } from './util/_internal';
 
-export function unnest<T extends readonly any[]>(list: T): _.T.UnNest<T>;
+export function unnest<T extends readonly any[]>(list: T): UnNest<T>;

@@ -1,3 +1,3 @@
-import * as _ from 'ts-toolbelt';
+import { Curry } from './util/_internal';
 
-export function curry<F extends (...args: any) => any>(f: F): _.F.Curry<F>;
+export function curry<F extends (...args: any) => any>(f: F): Curry<F>;
