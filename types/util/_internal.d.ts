@@ -30,22 +30,20 @@ export type Primitive = boolean | string | number | bigint | symbol | undefined 
 /**
  * Take the first `N` elements of list `L`, positionally: the result is always exactly `N` long,
  * padding with `undefined` past the end of `L` and repeating `L`'s rest element where it has one.
- * A non-literal `N` yields `[]`.
+ * A non-literal `N` yields `[]`, since `Acc` starts out empty and `0 extends number`.
  */
 export type TakeFirst<L extends AnyList, N extends number, Acc extends AnyList = []> =
-  number extends N
-    ? []
-    : Acc['length'] extends N
-      ? Acc
-      : L extends readonly [infer H, ...infer T]
-        ? TakeFirst<T, N, [...Acc, H]>
-        : number extends L['length']
-          ? TakeFirst<L, N, [...Acc, L[number]]>
-          : L extends readonly []
-            ? TakeFirst<L, N, [...Acc, undefined]>
-            : L extends readonly [(infer H)?, ...infer T]
-              ? TakeFirst<T, N, [...Acc, H | undefined]>
-              : TakeFirst<L, N, [...Acc, undefined]>;
+  Acc['length'] extends N
+    ? Acc
+    : L extends readonly [infer H, ...infer T]
+      ? TakeFirst<T, N, [...Acc, H]>
+      : number extends L['length']
+        ? TakeFirst<L, N, [...Acc, L[number]]>
+        : L extends readonly []
+          ? TakeFirst<L, N, [...Acc, undefined]>
+          : L extends readonly [(infer H)?, ...infer T]
+            ? TakeFirst<T, N, [...Acc, H | undefined]>
+            : TakeFirst<L, N, [...Acc, undefined]>;
 
 /**
  * Swap the first two elements of a list, leaving the rest in place. Used by `flip`.
@@ -65,16 +63,22 @@ type _UnNest<L extends AnyList> = L extends readonly [infer H, ...infer T]
   ? [...(H extends AnyList ? H : [H]), ..._UnNest<T>]
   : [];
 
+/** Invariant type equality - `A` and `B` are the same type, not merely mutually assignable. */
+type Equals<A, B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
+
 /**
  * Flatten list `L` all the way down.
+ *
+ * This has to un-nest one level at a time until the result stops changing, rather than recursing
+ * structurally into each element. A tuple can hold a non-tuple array (`[number[][], string]`),
+ * and un-nesting that degrades the whole thing to a plain array - which then still has levels
+ * left to remove. Recursing per element instead both stops early on the array and drops it.
  */
-export type Flatten<L extends AnyList> = number extends L['length']
-  ? UnNest<L>
-  : _Flatten<L>;
+export type Flatten<L extends AnyList> = _Flatten<L, []>;
 
-type _Flatten<L extends AnyList> = L extends readonly [infer H, ...infer T]
-  ? [...(H extends AnyList ? _Flatten<H> : [H]), ..._Flatten<T>]
-  : [];
+type _Flatten<L extends AnyList, Prev extends AnyList> = Equals<L, Prev> extends true
+  ? L
+  : _Flatten<UnNest<L>, L>;
 
 /**
  * Build an object from a list of keys and a list of values, pairing them by position. Keys past
