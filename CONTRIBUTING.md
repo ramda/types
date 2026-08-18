@@ -13,6 +13,11 @@
 
 1.  Run `npm install` to install needed local dependencies.
 
+1.  This package has no runtime dependencies, and shouldn't gain one. The type-level utilities
+    it needs (`Curry`, `Assign`, `Narrow`, ...) live in `types/util/_internal.d.ts`. A util file
+    whose name starts with `_` is internal: `npm run build` imports from it and ships it, but
+    does not re-export it, so adding to it does not widen the public API.
+
 1.  Run `npm run build` first, then `npm run test` and `npm run lint` and address any errors. Preferably, fix commits in place
     using `git rebase` or `git commit --amend` to make the changes easier to
     review and to keep the history tidy.

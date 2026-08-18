@@ -1,6 +1,6 @@
+import { Curry } from './util/_internal';
 
-import * as _ from 'ts-toolbelt';
 
 export function construct<A extends any[], T>(
   constructor: { new (...a: A): T } | ((...a: A) => T),
-): _.F.Curry<(...a: A) => T>;
+): Curry<(...a: A) => T>;

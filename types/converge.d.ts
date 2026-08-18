@@ -1,4 +1,4 @@
-import * as _ from 'ts-toolbelt';
+import { Curry } from './util/_internal';
 import { Fn, IfFunctionsArgumentsDoNotOverlap, ReturnTypesOfFns, LargestArgumentsList } from './util/tools';
 
 export function converge<
@@ -9,7 +9,7 @@ export function converge<
 >(
   converging: (...args: ReturnTypesOfFns<FunctionsList>) => TResult,
   branches: FunctionsList,
-): _.F.Curry<(...args: LargestArgumentsList<FunctionsList>) => TResult>;
+): Curry<(...args: LargestArgumentsList<FunctionsList>) => TResult>;
 export function converge<
   CArgs extends ReadonlyArray<any>,
   TResult,
@@ -23,4 +23,4 @@ export function converge<
 >(
   converging: (...args: CArgs) => TResult,
   branches: FunctionsList,
-): _.F.Curry<(...args: LargestArgumentsList<FunctionsList>) => TResult>;
+): Curry<(...args: LargestArgumentsList<FunctionsList>) => TResult>;

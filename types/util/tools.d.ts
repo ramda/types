@@ -1,4 +1,4 @@
-import { A, M } from 'ts-toolbelt';
+import { PlaceholderBrand, Primitive } from './_internal';
 
 // Here lies a loose collection of tools that compute types for the functions in "index.d.ts"
 // The goal of this file is to keep "index.d.ts" readable as well as hiding implementations
@@ -168,7 +168,7 @@ type Arr1LessThanOrEqual<
 export type InferAllAType<T> = T extends { all: (fn: (a: infer A) => boolean) => boolean } ? A : never;
 
 /**
- * Return true if types T1 and T2 can intersect, e.g. both are primitives or both are objects.
+ * ReturnType true if types T1 and T2 can intersect, e.g. both are primitives or both are objects.
  * Taking into account branded types too.
  *
  * @param T1 First readonly array
@@ -184,8 +184,8 @@ type Intersectable<T1, T2> = [T1] extends [T2]
       ? [T2] extends [object]
         ? true
         : false
-      : [T1] extends [M.Primitive]
-        ? [T2] extends [M.Primitive]
+      : [T1] extends [Primitive]
+        ? [T2] extends [Primitive]
           ? true
           : false
         : false;
@@ -372,7 +372,7 @@ export type Path = Array<number | string>;
 /**
  * A placeholder used to skip parameters, instead adding a parameter to the returned function.
  */
-export type Placeholder = A.x & { '@@functional/placeholder': true };
+export type Placeholder = PlaceholderBrand & { '@@functional/placeholder': true };
 
 /**
  * A runtime-branded value used to stop `reduce` and `transduce` early.
@@ -454,7 +454,7 @@ export type ToTupleOfArray<Tuple extends any[]> = Tuple extends []
 /**
  * Map tuple of ordinary type to tuple of function type
  * @param R Parameter type of every function
- * @param Tuple Return type of every function
+ * @param Tuple ReturnType type of every function
  */
 export type ToTupleOfFunction<R, Tuple extends any[]> = Tuple extends []
   ? []
